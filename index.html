@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travellogg — Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-icon">✈</span>
+        <span class="logo-text">Travellogg</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#funcionalidades">Features</a></li>
+        <li><a href="#fluxo">Fluxo</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#arquitetura">Arquitetura</a></li>
+        <li><a href="#codigo">Código</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-btn" aria-label="Alternar tema">🌙</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div id="particles"></div>
+    <div class="hero-inner">
+
+      <div class="hero-text">
+        <span id="heroBadge" class="hero-badge">v1.0 · React 18 + Firebase + Supabase</span>
+        <h1 class="hero-title">
+          Controle total<br/>de despesas<br/><em>de viagem</em>
+        </h1>
+        <p id="heroSub" class="hero-sub">
+          Registre gastos por viagem, acompanhe orçamentos em tempo real e exporte relatórios PDF com comprovantes — SPA React com backend Node.js + Express.
+        </p>
+        <div id="heroTags" class="hero-tags">
+          <span class="tag">React 18</span>
+          <span class="tag">Firebase Auth</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Recharts</span>
+          <span class="tag">jsPDF</span>
+        </div>
+        <div id="heroCtas" class="hero-ctas">
+          <a href="#codigo" class="btn-hero btn-hero-primary">Ver Código</a>
+          <a href="#arquitetura" class="btn-hero btn-hero-outline">Arquitetura</a>
+        </div>
+      </div>
+
+      <!-- MOCKUP CSS DO DASHBOARD -->
+      <div id="heroMockup" class="mockup">
+        <div class="mockup-bar">
+          <span class="mockup-dot red"></span>
+          <span class="mockup-dot yellow"></span>
+          <span class="mockup-dot green"></span>
+          <span class="mockup-title">travellogg.vercel.app</span>
+        </div>
+        <div class="mockup-body">
+
+          <div class="mockup-header-row">
+            <div>
+              <div class="mockup-breadcrumb">Viagens › Dashboard</div>
+              <div class="mockup-route">São Paulo → Rio de Janeiro</div>
+              <div class="mockup-trip-meta">Viagem ao Rio · 5 dias em andamento</div>
+            </div>
+            <button class="mockup-new-btn">+ Gasto</button>
+          </div>
+
+          <!-- Barra de orçamento -->
+          <div class="mockup-budget">
+            <div class="mockup-budget-row">
+              <span class="mockup-budget-label">Orçamento</span>
+              <span class="mockup-budget-label">Gasto</span>
+              <span class="mockup-budget-label ok">Disponível</span>
+            </div>
+            <div class="mockup-budget-row">
+              <span class="mockup-budget-val">R$ 2.000</span>
+              <span class="mockup-budget-val warn">R$ 1.340</span>
+              <span class="mockup-budget-val ok">R$ 660</span>
+            </div>
+            <div class="mockup-budget-track">
+              <div class="mockup-budget-fill" style="width:67%"></div>
+            </div>
+            <div class="mockup-budget-msg">Você ainda pode gastar R$ 660 (33% do orçamento)</div>
+          </div>
+
+          <!-- Stats -->
+          <div class="mockup-stats">
+            <div class="mockup-stat">
+              <span class="mockup-stat-label">Total gasto</span>
+              <span class="mockup-stat-val">R$ 1.340</span>
+            </div>
+            <div class="mockup-stat">
+              <span class="mockup-stat-label">Registros</span>
+              <span class="mockup-stat-val">12</span>
+            </div>
+            <div class="mockup-stat">
+              <span class="mockup-stat-label">Categorias</span>
+              <span class="mockup-stat-val">4</span>
+            </div>
+          </div>
+
+          <!-- Mini gráfico de barras CSS -->
+          <div class="mockup-chart">
+            <div class="mockup-chart-title">Últimos 7 dias</div>
+            <div class="mockup-bars">
+              <div class="mockup-bar-wrap"><div class="mockup-bar-item" style="height:38%"></div><span>seg</span></div>
+              <div class="mockup-bar-wrap"><div class="mockup-bar-item" style="height:62%"></div><span>ter</span></div>
+              <div class="mockup-bar-wrap"><div class="mockup-bar-item" style="height:28%"></div><span>qua</span></div>
+              <div class="mockup-bar-wrap"><div class="mockup-bar-item" style="height:78%"></div><span>qui</span></div>
+              <div class="mockup-bar-wrap"><div class="mockup-bar-item" style="height:52%"></div><span>sex</span></div>
+              <div class="mockup-bar-wrap"><div class="mockup-bar-item" style="height:22%"></div><span>sáb</span></div>
+              <div class="mockup-bar-wrap"><div class="mockup-bar-item active" style="height:88%"></div><span>dom</span></div>
+            </div>
+          </div>
+
+          <!-- Gastos recentes -->
+          <div class="mockup-expenses">
+            <div class="mockup-exp-item">
+              <span class="mockup-exp-icon fuel">⛽</span>
+              <span class="mockup-exp-name">Combustível</span>
+              <span class="mockup-exp-val">R$ 280,00</span>
+            </div>
+            <div class="mockup-exp-item">
+              <span class="mockup-exp-icon food">🍽</span>
+              <span class="mockup-exp-name">Alimentação</span>
+              <span class="mockup-exp-val">R$ 95,50</span>
+            </div>
+            <div class="mockup-exp-item">
+              <span class="mockup-exp-icon hotel">🏨</span>
+              <span class="mockup-exp-name">Hospedagem</span>
+              <span class="mockup-exp-val">R$ 450,00</span>
+            </div>
+          </div>
+
+          <span class="notif-dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="count" data-to="3">0</span>
+        <span class="stat-desc">rotas REST</span>
+      </div>
+      <div class="stat-item">
+        <span class="count" data-to="5">0</span>
+        <span class="stat-desc">categorias de gasto</span>
+      </div>
+      <div class="stat-item">
+        <span class="count" data-to="4">0</span>
+        <span class="stat-desc">meios de pagamento</span>
+      </div>
+      <div class="stat-item">
+        <span class="count" data-to="5">0</span>
+        <span class="stat-desc">fotos por gasto</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section id="sobre" class="section">
+    <div class="container">
+      <div class="section-label reveal">Sobre o Projeto</div>
+      <h2 class="section-title reveal">Controle financeiro para viagens</h2>
+      <p class="section-sub reveal">
+        Travellogg é uma aplicação full-stack para registrar, categorizar e analisar despesas de viagem. Dashboard por trip, orçamento visual com alertas de cor e exportação PDF com comprovantes em um relatório formal.
+      </p>
+      <div class="sobre-grid">
+        <div class="sobre-card reveal-card" data-d="0">
+          <div class="sobre-icon">🗺️</div>
+          <h3>Problema resolvido</h3>
+          <p>Despesas de viagem costumam ser anotadas em papel ou planilhas genéricas — sem visibilidade de orçamento em tempo real e sem relatório formal para prestação de contas corporativa ou pessoal.</p>
+        </div>
+        <div class="sobre-card reveal-card" data-d="0.08">
+          <div class="sobre-icon">📊</div>
+          <h3>Dashboard por viagem</h3>
+          <p>Cada viagem tem seu próprio dashboard com gráfico de categorias (PieChart), evolução diária (BarChart), controle de orçamento e breakdowns por meio de pagamento.</p>
+        </div>
+        <div class="sobre-card reveal-card" data-d="0.16">
+          <div class="sobre-icon">📱</div>
+          <h3>Responsivo e moderno</h3>
+          <p>Interface responsiva para uso em campo durante a viagem. Gastos não vinculados ficam em IndexedDB local e são migrados automaticamente quando uma viagem é selecionada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FUNCIONALIDADES -->
+  <section id="funcionalidades" class="section section-alt">
+    <div class="container">
+      <div class="section-label reveal">Funcionalidades</div>
+      <h2 class="section-title reveal">6 módulos principais</h2>
+      <div class="feat-grid">
+
+        <div class="feat-card reveal-card" data-d="0">
+          <div class="feat-icon-wrap">🗺️</div>
+          <h3>Gestão de Viagens</h3>
+          <p>Crie viagens com origem, destino, datas, dados do veículo (marca, modelo, placa), número de passageiros e orçamento. Status: Em andamento, Concluída, Cancelada.</p>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.07">
+          <div class="feat-icon-wrap">💸</div>
+          <h3>Registro de Gastos</h3>
+          <p>Cadastre despesas com categoria (combustível, alimentação, hospedagem, pedágio, outros), meio de pagamento, data, valor e observações — vinculadas à viagem.</p>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.14">
+          <div class="feat-icon-wrap">📊</div>
+          <h3>Dashboard Interativo</h3>
+          <p>PieChart por categoria (Recharts), BarChart dos últimos 7 dias ou período customizado, filtro de data e resumo de meios de pagamento com totais e contagens.</p>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.21">
+          <div class="feat-icon-wrap">💰</div>
+          <h3>Controle de Orçamento</h3>
+          <p>Barra de progresso com alertas dinâmicos de cor — verde (&lt;80%), amarelo (80–99%) e vermelho (excedido). Exibe valor disponível ou excedente em tempo real.</p>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.28">
+          <div class="feat-icon-wrap">📸</div>
+          <h3>Upload de Comprovantes</h3>
+          <p>Até 5 imagens por gasto (max 5 MB cada) via Multer + Supabase Storage. Upload paralelo com <code>Promise.all</code>. Pastas organizadas por nome de usuário no bucket.</p>
+        </div>
+
+        <div class="feat-card reveal-card" data-d="0.35">
+          <div class="feat-icon-wrap">📄</div>
+          <h3>Exportação PDF</h3>
+          <p>Relatório via jsPDF + AutoTable com tabela de gastos por categoria, resumo visual do dashboard, comprovantes em páginas separadas e campo de observações.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUXO OPERACIONAL -->
+  <section id="fluxo" class="section">
+    <div class="container">
+      <div class="section-label reveal">Fluxo de Uso</div>
+      <h2 class="section-title reveal">Do registro ao relatório em 4 etapas</h2>
+      <div class="flow-row">
+
+        <div class="flow-step reveal-card" data-d="0">
+          <div class="flow-num">1</div>
+          <h3>Criar Viagem</h3>
+          <p>Defina nome, rota (origem → destino), datas, dados do veículo, número de passageiros e orçamento total — ou marque "sem orçamento".</p>
+          <div class="flow-actors"><span class="actor">Usuário</span></div>
+        </div>
+
+        <div class="flow-arrow reveal">→</div>
+
+        <div class="flow-step reveal-card" data-d="0.1">
+          <div class="flow-num">2</div>
+          <h3>Registrar Gastos</h3>
+          <p>Adicione despesas com categoria, valor, data, meio de pagamento e até 5 fotos de comprovante. Gastos ficam vinculados à viagem ativa.</p>
+          <div class="flow-actors"><span class="actor">Usuário</span></div>
+        </div>
+
+        <div class="flow-arrow reveal">→</div>
+
+        <div class="flow-step reveal-card" data-d="0.2">
+          <div class="flow-num">3</div>
+          <h3>Acompanhar Dashboard</h3>
+          <p>Visualize gráficos por categoria e por dia, barra de orçamento com alertas de cor e resumo de meios de pagamento. Filtre por período customizado.</p>
+          <div class="flow-actors"><span class="actor">Usuário</span></div>
+        </div>
+
+        <div class="flow-arrow reveal">→</div>
+
+        <div class="flow-step reveal-card" data-d="0.3">
+          <div class="flow-num">4</div>
+          <h3>Exportar PDF</h3>
+          <p>Encerre a viagem e exporte o relatório com tabela completa, resumo visual e comprovantes — pronto para prestação de contas ou arquivamento.</p>
+          <div class="flow-actors"><span class="actor">Usuário</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK TÉCNICA -->
+  <section id="stack" class="section section-alt">
+    <div class="container">
+      <div class="section-label reveal">Stack Técnica</div>
+      <h2 class="section-title reveal">Tecnologias utilizadas</h2>
+      <div class="stack-grid">
+
+        <div class="stack-col reveal-left">
+          <h3 class="stack-col-title">Frontend</h3>
+          <div class="stack-rows">
+            <div class="stack-row">
+              <span class="stack-name">React 18 (CRA)</span>
+              <span class="stack-desc">SPA com hooks e React Router v6</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Firebase 10</span>
+              <span class="stack-desc">Autenticação client-side (email + Google)</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Recharts 2</span>
+              <span class="stack-desc">PieChart + BarChart com ResponsiveContainer</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">jsPDF + AutoTable</span>
+              <span class="stack-desc">Geração de PDF diretamente no cliente</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">React Hook Form</span>
+              <span class="stack-desc">Formulários com validação performática</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">date-fns + Axios</span>
+              <span class="stack-desc">Datas e cliente HTTP com interceptor JWT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-col gsap-row reveal">
+          <h3 class="stack-col-title">Backend</h3>
+          <div class="stack-rows">
+            <div class="stack-row">
+              <span class="stack-name">Node.js + Express</span>
+              <span class="stack-desc">API REST modular (3 routers)</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Firebase Admin SDK</span>
+              <span class="stack-desc">Verificação de ID tokens no servidor</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Supabase JS SDK</span>
+              <span class="stack-desc">PostgreSQL via API REST + Storage</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Multer</span>
+              <span class="stack-desc">Upload multipart em memória (5 MB/arquivo)</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Helmet + CORS</span>
+              <span class="stack-desc">Headers de segurança e origens permitidas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-col reveal-right">
+          <h3 class="stack-col-title">Infraestrutura</h3>
+          <div class="stack-rows">
+            <div class="stack-row">
+              <span class="stack-name">Firebase Auth</span>
+              <span class="stack-desc">Identity provider com JWT nativo</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Supabase PostgreSQL</span>
+              <span class="stack-desc">Tabelas trips + expenses com RLS</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Supabase Storage</span>
+              <span class="stack-desc">Bucket "receipts" para comprovantes</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Vercel</span>
+              <span class="stack-desc">Deploy frontend (travellogg.vercel.app)</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-name">Render</span>
+              <span class="stack-desc">Deploy backend Node.js (/health check)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ARQUITETURA -->
+  <section id="arquitetura" class="section">
+    <div class="container">
+      <div class="section-label reveal">Arquitetura</div>
+      <h2 class="section-title reveal">Diagrama em camadas</h2>
+      <div class="arch">
+
+        <div class="arch-layer">
+          <div class="arch-layer-title">Client Layer</div>
+          <div class="arch-layer-boxes">
+            <div class="arch-box">React 18 (CRA)</div>
+            <div class="arch-box">React Router v6</div>
+            <div class="arch-box">Firebase SDK</div>
+            <div class="arch-box">Recharts 2</div>
+            <div class="arch-box">jsPDF + AutoTable</div>
+            <div class="arch-box">Axios</div>
+          </div>
+        </div>
+
+        <div class="arch-connector">
+          <span class="arch-connector-label">HTTPS · Firebase ID Token (Bearer)</span>
+        </div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-title">API Layer (Express)</div>
+          <div class="arch-layer-boxes">
+            <div class="arch-box">Firebase Admin Middleware</div>
+            <div class="arch-box">/api/trips</div>
+            <div class="arch-box">/api/expenses</div>
+            <div class="arch-box">/api/profile</div>
+            <div class="arch-box">Multer Upload</div>
+            <div class="arch-box">Helmet + CORS</div>
+          </div>
+        </div>
+
+        <div class="arch-connector">
+          <span class="arch-connector-label">Supabase JS SDK</span>
+        </div>
+
+        <div class="arch-layer">
+          <div class="arch-layer-title">Data Layer (Supabase)</div>
+          <div class="arch-layer-boxes">
+            <div class="arch-box">PostgreSQL — trips</div>
+            <div class="arch-box">PostgreSQL — expenses</div>
+            <div class="arch-box">Storage — receipts</div>
+            <div class="arch-box">RLS policies</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTAQUES DE CÓDIGO -->
+  <section id="codigo" class="section section-alt">
+    <div class="container">
+      <div class="section-label reveal">Destaques de Código</div>
+      <h2 class="section-title reveal">Trechos reais do sistema</h2>
+      <div class="tabs-wrap reveal">
+        <div class="tabs">
+          <button class="tab active" data-tab="auth">Auth Middleware</button>
+          <button class="tab" data-tab="budget">Dashboard</button>
+          <button class="tab" data-tab="upload">Upload Paralelo</button>
+          <button class="tab" data-tab="export">Export PDF</button>
+        </div>
+        <div class="tab-panels">
+
+          <div class="tab-panel active" id="panel-auth">
+            <pre><code class="language-javascript">// backend/src/middleware/auth.js
+// Verifica o token Firebase no header Authorization
+// e injeta req.userId + req.userName para uso nas rotas
+
+const admin = require('../config/firebase');
+
+module.exports = async (req, res, next) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader?.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Token de autenticação não fornecido.' });
+  }
+
+  try {
+    const token   = authHeader.split('Bearer ')[1];
+    const decoded = await admin.auth().verifyIdToken(token);
+    req.userId   = decoded.uid;
+    // Nome usado como pasta no Storage; fallback para parte local do e-mail
+    req.userName = decoded.name || decoded.email?.split('@')[0] || decoded.uid;
+    next();
+  } catch {
+    res.status(401).json({ error: 'Token inválido ou expirado.' });
+  }
+};</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-budget">
+            <pre><code class="language-javascript">// src/components/expenses/DashboardPage.jsx
+// Lógica de orçamento — percentual e cor da barra calculados em tempo real
+
+const hasBudget = trip && !trip.noBudget && trip.budget;
+const budget    = hasBudget ? Number(trip.budget) : 0;
+const pct       = hasBudget ? Math.min((grandTotal / budget) * 100, 100) : 0;
+const remaining = budget - grandTotal;
+
+// Cor dinâmica da barra de progresso
+const barColor = pct >= 100 ? '#ef4444'   // vermelho — excedido
+               : pct >= 80  ? '#f59e0b'   // amarelo  — alerta
+               :              '#10b981';  // verde    — ok
+
+// Totais por categoria para o PieChart
+const byCategory = CATEGORIES.map((cat) => {
+  const total = filteredExpenses
+    .filter((e) => e.category === cat.value)
+    .reduce((sum, e) => sum + Number(e.amount), 0);
+  return { ...cat, total };
+}).filter((c) => c.total > 0);
+
+// Dados do BarChart — últimos 7 dias
+const barData = Array.from({ length: 7 }, (_, i) => {
+  const d = new Date();
+  d.setDate(d.getDate() - (6 - i));
+  const key   = d.toISOString().split('T')[0];
+  const label = d.toLocaleDateString('pt-BR', { weekday: 'short' });
+  const total = expenses
+    .filter((e) => e.date === key)
+    .reduce((s, e) => s + Number(e.amount), 0);
+  return { label, total };
+});</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-upload">
+            <pre><code class="language-javascript">// backend/src/routes/expenses.js
+// Upload de múltiplos comprovantes em paralelo via Promise.all
+// Multer usa memoryStorage — sem escrita em disco temporário
+
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB por arquivo
+});
+
+router.post('/', upload.array('images', 5), async (req, res) => {
+  const files = req.files || [];
+
+  // Todos os uploads disparam ao mesmo tempo
+  const uploads = await Promise.all(
+    files.map(f => uploadImageToStorage(req.userId, req.userName, f))
+  );
+  const imageUrls  = uploads.map(u => u.url);
+  const imagePaths = uploads.map(u => u.path);
+
+  // ...
+});
+
+async function uploadImageToStorage(userId, userName, file) {
+  const folder = sanitizeFolderName(userName) || userId;
+  const ext    = file.originalname.split('.').pop().toLowerCase();
+  const path   = `${folder}/${Date.now()}.${ext}`;
+
+  const { error } = await supabase.storage
+    .from('receipts')
+    .upload(path, file.buffer, { contentType: file.mimetype });
+
+  if (error) throw error;
+  const { data } = supabase.storage.from('receipts').getPublicUrl(path);
+  return { url: data.publicUrl, path };
+}</code></pre>
+          </div>
+
+          <div class="tab-panel" id="panel-export">
+            <pre><code class="language-javascript">// src/components/trips/TripsPage.jsx
+// Exportação PDF com opções configuráveis antes de gerar
+
+const handleExportPDF = async () => {
+  setExporting(true);
+  try {
+    await exportExpensesToPDF(exportExpenses, {}, {
+      includeDashboard: expOpts.includeDashboard, // página com gráfico de categorias
+      includeReceipts:  expOpts.includeReceipts,  // imagens em páginas separadas
+      observations:     expOpts.observations,     // texto acima das assinaturas
+      trip:             exportModal,
+      userName:         user.displayName || user.email || '',
+    });
+  } finally {
+    setExporting(false);
+    setExportModal(null);
+  }
+};
+
+// Estrutura do PDF gerado por exportExpensesToPDF (jsPDF + AutoTable):
+// Página 1 — Cabeçalho da viagem + tabela de gastos por categoria
+// Página 2 — (opcional) Resumo do dashboard com gráfico de pizza
+// Páginas seguintes — (opcional) Comprovantes, um por página</code></pre>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">✈ Travellogg</span>
+      <span class="footer-sub">Showcase estático · React 18 + Firebase + Supabase · Sem build necessário</span>
+    </div>
+  </footer>
+
+  <!-- Botão scroll-to-top -->
+  <button id="scrollTop" class="scroll-top" aria-label="Voltar ao topo">↑</button>
+
+  <!-- CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
