@@ -2,8 +2,8 @@
 
 # ✈ Travellogg — Showcase
 
-**Site de apresentação técnica do projeto Travellogg**  
-Página estática com animações GSAP explicando a arquitetura, stack e código de um sistema full-stack de controle de despesas de viagem.
+**Gestão de despesas de viagens corporativas para a diretoria**  
+Viagem como entidade central — orçamento em tempo real, gastos por categoria, comprovantes anexados, gráficos de evolução e exportação em PDF para prestação de contas.
 
 <br/>
 
@@ -18,6 +18,23 @@ Página estática com animações GSAP explicando a arquitetura, stack e código
 ![Responsive](https://img.shields.io/badge/responsive-yes-34d399?flat-square)
 
 </div>
+
+---
+
+## 💼 Visão de Negócio
+
+> **Problema** — Diretoria realizando viagens corporativas sem uma ferramenta unificada de controle: recibos em papel, planilhas separadas por pessoa, prestação de contas demorada e propensa a inconsistências.
+>
+> **Solução** — Sistema com viagem como entidade central. Cria-se a viagem (origem, destino, orçamento), registram-se os gastos com até 5 fotos de comprovante, e o dashboard mostra evolução por categoria, alerta de orçamento e barra de progresso visual.
+>
+> **Resultado** — Prestação de contas exportada em PDF estruturado, comprovantes organizados por viagem, dashboard com gráficos por categoria e barra de orçamento com alerta de cor (verde/âmbar/vermelho).
+
+| | |
+|---|---|
+| **Contexto** | Diretoria da Comercial Maranguape — uso coletivo |
+| **Usuários** | 5 (diretoria) |
+| **Substitui** | Recibos em papel + planilhas avulsas |
+| **Status** | Em produção há mais de 1 mês |
 
 ---
 
