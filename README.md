@@ -1,3 +1,5 @@
+> Sistema descontinuado em 2026; as funções foram absorvidas pelo Trajeto.
+
 <div align="center">
 
 # ✈ Travellogg — Showcase
@@ -159,7 +161,7 @@ O showcase explica um sistema full-stack real com a seguinte stack:
 - **Firebase Auth** — Identity provider com JWT nativo
 - **Supabase (PostgreSQL)** — Tabelas `trips` + `expenses` com RLS
 - **Supabase Storage** — Bucket `receipts` para comprovantes organizados por usuário
-- **Vercel** — Deploy frontend (`travellogg.vercel.app`)
+- **Vercel** — Deploy frontend (`travellogg`)
 - **Render** — Deploy backend Node.js (health check em `/health`)
 
 ---
@@ -307,7 +309,7 @@ const barData = Array.from({ length: 7 }, (_, i) => {
 └──────────────────────────────────────────────────┘
 
 Deploy:
-  Frontend ──► Vercel  (travellogg.vercel.app, auto-deploy)
+  Frontend ──► Vercel  (travellogg, auto-deploy)
   Backend  ──► Render  (via render.yaml, /health check)
   Database ──► Supabase Cloud
 ```
